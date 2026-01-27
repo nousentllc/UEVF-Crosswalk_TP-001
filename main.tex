@@ -1,0 +1,779 @@
+% !TEX program = pdflatex
+\documentclass[11pt]{article}
+% =============================================
+% 1. LAYOUT & TYPOGRAPHY
+% =============================================
+\usepackage[margin=.75in]{geometry} % User setting
+\usepackage{mathpazo} % Palatino font (Professional Standard)
+\usepackage[T1]{fontenc}
+\usepackage{setspace}
+\onehalfspacing % User setting
+\usepackage{microtype} % Better justification
+\usepackage[numbers]{natbib}
+
+% =============================================
+% 2. MATH & SCIENCE PACKAGES
+% =============================================
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{siunitx}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage{graphicx}
+
+% =============================================
+% 3. TABLES & LISTS
+% =============================================
+\usepackage{tabularx,booktabs,array,ragged2e,adjustbox}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{float}
+
+% Column Definitions (User Provided)
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+
+% List Formatting (User Provided)
+\setlist[itemize]{nosep,left=0pt..1em}
+\setlist[enumerate]{nosep,left=0pt..1em}
+
+% =============================================
+% 4. STYLING (HEADERS, FOOTERS, COLORS)
+% =============================================
+\usepackage[dvipsnames]{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tocloft}
+
+% Colors
+\definecolor{UEVFBlue}{RGB}{0, 0, 140} % Dark professional blue
+\definecolor{UEVFGray}{gray}{0.3}
+
+% Header and Footer Configuration
+\pagestyle{fancy}
+\fancyhf{} % Clear defaults
+\lhead{\small \textsc{Crosswalk of Valuation Metrics in UEVF}}
+\rhead{\small \thepage}
+\lfoot{\small \textit{Candler \& Uriel}}
+\rfoot{\small Version V2}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.5pt}
+
+% Section Heading Styling
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{UEVFBlue}}{\thesection}{1em}{}[{\titlerule[0.8pt]}]
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{UEVFBlue}}{\thesubsection}{1em}{}
+
+% Custom Rule for Title Page
+\newcommand{\HRule}{\rule{\linewidth}{0.5mm}}
+
+% =============================================
+% 5. HYPERLINKS (Must be last)
+% =============================================
+\usepackage[hidelinks]{hyperref} % User setting (No colored boxes)
+
+% =============================================
+% 6. USER MACROS
+% =============================================
+\newcommand{\ASCDE}{\text{ASCDE}}
+\newcommand{\ELCC}{\text{ELCC}}
+\newcommand{\PRM}{\text{PRM}}
+\newcommand{\EUE}{\text{EUE}}
+\newcommand{\VOLL}{\text{VOLL}}
+\newcommand{\RV}{\text{RV}}
+\newcommand{\LOLE}{\text{LOLE}}
+\newcommand{\MRV}{\text{MRV}}
+\newcommand{\Capacity}{\text{Capacity}}
+\newcommand{\PeakLoad}{\text{Peak Load}}
+\newcommand{\Load}{\text{Load}}
+
+% =============================================
+% DOCUMENT START
+% =============================================
+\begin{document}
+
+% --- Fancy Title Page ---
+\begin{titlepage}
+    \centering
+    \vspace*{1cm}
+    
+    \textsc{\LARGE Unified Energy Valuation Framework}\\[1.5cm]
+    
+    \HRule \\[0.4cm]
+    { \huge \bfseries Crosswalk of Valuation Metrics in UEVF}\\[0.4cm]
+    \HRule \\[1.5cm]
+    
+    \begin{minipage}{0.4\textwidth}
+        \begin{flushleft} \large
+        \emph{Authors:}\\
+        Justin \textsc{Candler} \& \textsc{Uriel}
+        \end{flushleft}
+    \end{minipage}
+    \begin{minipage}{0.4\textwidth}
+        \begin{flushright} \large
+        \emph{Date:}\\
+        August 23, 2025
+        \end{flushright}
+    \end{minipage}
+
+     \begin{center}
+    % Change 0.25 to whatever percentage size you want (e.g., 0.3 or 0.5)
+    \includegraphics[width=0.25\textwidth]{Nous Black.png}
+\end{center}
+    
+    \vfill
+    
+    \large \textbf{Summary Document}\\[2cm]
+    
+\end{titlepage}
+
+% --- Table of Contents ---
+\tableofcontents
+\newpage
+\section{Overview}
+
+This section provides a unified crosswalk linking the major valuation metrics in the Unified Energy Valuation Framework (UEVF). It enforces dimensional and conceptual consistency between engineering adequacy metrics (\ELCC, \PRM, \EUE) and economic valuation metrics (\ASCDE, \(\EUE \times \VOLL\)), so that planners, regulators, and investors can evaluate system choices on a common, auditable basis.\footnote{UEVF’s objective is to align probabilistic adequacy metrics (frequency and severity) with monetized reliability cost so they can be compared on a common \$/MWh-delivered basis. See \cite{CandlerUriel2025UEVF_Foundations}.}
+
+This crosswalk is designed to be \emph{operational}: each metric is stated with its units, its role inside UEVF, and the minimal conversion pathways needed to translate between planning constructs (e.g., reserve margins and accreditation) and valuation outputs (e.g., monetized outage risk).\cite{CandlerUriel2025UEVF_Foundations}
+
+\section{Metric Table}
+
+\begin{table}[H]
+\centering
+\caption*{Dimension, Core Definition, Units, Role in UEVF, Conversion / Cross-Link}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}%
+\renewcommand{\arraystretch}{1.15}%
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{L{0.19\textwidth} L{0.22\textwidth} L{0.08\textwidth} L{0.23\textwidth} L{0.28\textwidth}}
+\toprule
+\bfseries Dimension & \bfseries Core Definition & \bfseries Units & \bfseries Role in UEVF & \bfseries Conversion / Cross-Link \\
+\midrule
+\ASCDE\ (Adjusted System-Level Cost of Delivered Electricity) &
+$\displaystyle \ASCDE = \frac{\text{PV[System Costs]}}{\text{Reliable MWh Delivered}}$ &
+\$/MWh delivered &
+Master metric integrating Dispatch, Fuel, Storage, Transmission, Reliability, Market Value &
+Multiply by annual load (MWh/yr) $\to$ system-wide \$/yr; compare directly to \(\EUE \times \VOLL\) totals.\footnotemark \\\footnote{ASCDE is defined as the ``master'' delivered-cost metric in UEVF because it places reliability monetization on the same dimensional footing as system costs. See \cite{CandlerUriel2025UEVF_Foundations}.} \\ 
+
+
+\ELCC\ (Effective Load Carrying Capability) &
+Capacity credit of a resource relative to perfect firm capacity &
+MW (or \%) &
+Inputs Reliability module; defines usable MW for \PRM\ adequacy &
+$\displaystyle \text{Accredited MW} = \ELCC \times \text{Nameplate MW}$; Deliverability-adjusted $\to$ feeds \PRM.\footnote{In UEVF, accreditation is not treated as purely nameplate-derived; it is explicitly paired with deliverability and adequacy constructs so that a resource’s ``counted'' MW remain consistent with probabilistic adequacy targets. See \cite{CandlerUriel2025CrossISO_RA_Headroom, CandlerUriel2025DeliverabilityIntoELCCPRM}.} \\
+
+\PRM\ (Planning Reserve Margin) &
+$\displaystyle \PRM = \frac{\text{Capacity} - \text{Peak Load}}{\text{Peak Load}}$ &
+\% of peak load &
+Sets adequacy target; constraint in \ASCDE\ optimization &
+Raising \PRM\ reduces \LOLE/\EUE; equate marginal \PRM\ cost (\$/MW-yr) to \MRV\ (from \(\EUE \times \VOLL\)).\footnotemark \\\footnote{UEVF uses PRM as a planning control variable but evaluates it through probabilistic outcomes (LOLE/EUE) to prevent ``reserve margin theater'' where higher PRM does not translate into lower tail risk. See \cite{CandlerUriel2025RAMath, NERC2018ProbAdequacyMeasures}.} \\
+
+\EUE\ (Expected Unserved Energy) &
+$\displaystyle \EUE = E\!\left[ \sum_{t} (L_t - C_t)^+ \,\Delta t \right]$ &
+MWh/yr &
+Reliability severity metric; basis for monetization &
+Normalize by annual load $\to$ \% risk; multiply by \VOLL\ $\to$ Reliability Value.\cite{NERC2018ProbAdequacyMeasures} \\
+
+\VOLL\ (Value of Lost Load) &
+Willingness-to-pay to avoid 1 MWh unserved &
+\$/MWh &
+Monetization scalar; harmonized at 17--20k &
+Used with \EUE: $\displaystyle \RV = \EUE \times \VOLL$.\footnote{UEVF distinguishes between (i) \emph{native} market scarcity constructs and (ii) \emph{standardized} VOLL used for cross-ISO comparability and governance. See \cite{CandlerUriel2025ModernizingRAMetrics, CandlerUriel2025UEVF_Foundations}.} \\
+
+\LOLE\ (Loss of Load Expectation) &
+$\displaystyle \LOLE = E\!\left[\sum_t \mathbf{1}\{L_t > C_t\}\right]$ &
+days/yr &
+Canonical adequacy standard ($\leq 0.1$ d/yr typical) &
+Converts \PRM into probabilistic failure frequency; links to \EUE.\cite{NERC2018ProbAdequacyMeasures} \\
+
+Reliability Value (\(\EUE \times \VOLL\)) &
+Monetized adequacy risk &
+\$/yr &
+Parallel expression of Reliability module; ties to investment screening &
+Divide \RV\ by annual load (MWh/yr) $\to$ equivalent \$/MWh reliability adder to \ASCDE.\cite{CandlerUriel2025RAMath} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{uevf_flow_diagram.png}
+    \caption[UEVF flow diagram]{Unified Energy Valuation Framework (UEVF) flow: probabilistic reliability metrics (LOLE, \EUE) are translated into monetized outage cost via \VOLL, then integrated with capacity adequacy (\PRM, \ELCC) to yield the \ASCDE\ master metric. This flow ensures frequency (LOLE), severity (\EUE), and economic impact (\VOLL) are harmonized into one coherent valuation language, providing regulators, planners, and investors with a transparent basis for comparing resources and guiding adequacy policy.}
+    \label{fig:uevf_flow}
+\end{figure}
+
+\footnotetext{UEVF’s central premise is that adequacy policy becomes auditable when frequency (LOLE), severity (EUE), and monetization (VOLL) are expressed coherently and then mapped into a single delivered-cost metric. See \cite{CandlerUriel2025UEVF_Foundations, CandlerUriel2025RAMath}.}
+
+\section{Conversion Pathways (Worked Examples)}
+
+\subsection*{ASCDE $\to$ Reliability Value}
+\begin{itemize}
+    \item Suppose \ASCDE = \$68/MWh.\footnote{This is a worked illustration only. In UEVF applications, ASCDE is computed from present-valued system costs and reliability-adjusted delivered energy. See \cite{CandlerUriel2025UEVF_Foundations}.}
+    \item Annual system load = 500 TWh = $5 \times 10^8$ MWh.
+    \item System cost = $68 \times 5 \times 10^8 = \$34 \, \text{B/yr}$.
+    \item If 2\% of load is at risk (\EUE = 10 TWh), with \VOLL = \$20k, then:
+    \[
+    \RV = 10^7 \, \text{MWh} \times 20{,}000 = 200 \, \text{B/yr}
+    \]
+    \item Reliability adder = $200 \, \text{B} \div 500 \, \text{TWh} = \$400/\text{MWh}$.
+    \item Net \ASCDE (corrected) = $68 + 400 = \$468/\text{MWh}$.\footnote{UEVF’s purpose here is not to claim any specific system has $s=2\%$ EUE share; the point is dimensional: once EUE is monetized, reliability can dominate delivered-cost if tail risk is large. See \cite{CandlerUriel2025RAMath}.}
+\end{itemize}
+
+\subsection*{ELCC/PRM $\to$ \ASCDE}
+\begin{itemize}
+    \item Resource: 100 MW solar, \ELCC = 40\%.\footnote{Illustrative. In practice ELCC is computed relative to an adequacy criterion and depends on seasonality, portfolio composition, and correlation with net load. See \cite{NERC2018ProbAdequacyMeasures, CandlerUriel2025CrossISO_RA_Headroom}.}
+    \item Accredited = 40 MW. Deliverability = 80\%.\footnote{UEVF treats deliverability as a first-class modifier of ``usable'' accredited MW, rather than a post-hoc constraint, to avoid overstating adequacy benefit in constrained pockets. See \cite{CandlerUriel2025DeliverabilityIntoELCCPRM}.}
+    \item Deliverable Accredited = 32 MW.
+    \item If \PRM requires +30 MW to hit \LOLE $\leq$ 0.1 d/yr, then this asset just covers requirement.\footnote{The LOLE standard is a common probabilistic adequacy framing, while implementation varies by ISO and study methodology. See \cite{NERC2018ProbAdequacyMeasures}.}
+    \item Project cost $\div$ Deliverable MWh $\to$ \ASCDE input.\cite{CandlerUriel2025UEVF_Foundations}
+\end{itemize}
+
+\subsection*{PRM $\to$ \EUE$\times$\VOLL}
+\begin{itemize}
+    \item Raise \PRM by 1\%.
+    \item \LOLE falls from 0.12 to 0.09 d/yr.
+    \item \EUE falls by 500 MWh.
+    \item At \VOLL = \$20k, avoided outage cost:
+    \[
+    500 \times 20{,}000 = 10 \, \text{M/yr}
+    \]
+    \item If incremental capacity cost = \$8 M, then \MRV > MC $\to$ add capacity.\footnote{This is the UEVF governance translation: adequacy choices become a transparent marginal decision rule once outage severity is monetized and expressed in comparable units (e.g., \$/MW-yr). See \cite{CandlerUriel2025RAMath, CandlerUriel2025ModernizingRAMetrics}.}
+\end{itemize}
+
+\section{VOLL Sensitivity}
+
+\subsection*{Identity}
+The reliability adder (in \$/MWh) implied by probabilistic risk is:
+\[
+\text{Reliability Adder (\$/MWh)} = \frac{\EUE}{\text{Annual Load}} \times \VOLL = s \times \VOLL
+\]
+where $s = \EUE / \text{Annual Load}$ is the fraction of annual load at risk.\cite{CandlerUriel2025RAMath}
+
+\subsection*{PRM $\to$ LOLE $\to$ \EUE$\times$\VOLL}
+\begin{itemize}
+    \item Raise \PRM by 1\%.
+    \item \LOLE falls from 0.12 to 0.09 d/yr.
+    \item \EUE falls by 500 MWh.
+    \item At \VOLL = \$20k, avoided outage cost:
+    \[
+    500 \times 20{,}000 = 10 \, \text{M/yr}
+    \]
+    \item If incremental capacity cost = \$8 M, then \MRV $>$ MC $\to$ add capacity.\cite{CandlerUriel2025RAMath}
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption*{Reliability Adder Sensitivity to EUE Share and VOLL}
+\footnotesize
+\setlength{\tabcolsep}{3pt} % tighter column spacing
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\textwidth}{l *{4}{X}}
+\toprule
+\bfseries EUE Share of Load (\(s\)) &
+\bfseries VOLL = \newline \$10{,}000/MWh &
+\bfseries VOLL = \newline \$17{,}000/MWh &
+\bfseries VOLL = \newline \$20{,}000/MWh &
+\bfseries VOLL = \newline \$25{,}000/MWh \\
+\midrule
+0.2\% (0.002) & 20  & 34  & 40  & 50  \\
+0.5\% (0.005) & 50  & 85  & 100 & 125 \\
+1.0\% (0.010) & 100 & 170 & 200 & 250 \\
+2.0\% (0.020) & 200 & 340 & 400 & 500 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection*{Worked Check}
+For $s = 2\%$ and \VOLL = \$20{,}000/MWh:
+\[
+\text{Adder} = 0.02 \times 20{,}000 = \$400/\text{MWh}
+\]
+This reproduces the earlier example (Net \ASCDE = $68 + 400 = \$468/\text{MWh}$).\cite{CandlerUriel2025RAMath}
+
+\section{Why This Matters}
+\begin{itemize}
+    \item \textbf{Policymakers:} \PRM debates reframed as explicit cost--risk trade-offs.\cite{CandlerUriel2025ModernizingRAMetrics}
+    \item \textbf{Planners:} \ASCDE and \EUE$\times$\VOLL produce consistent \$-based signals across portfolios.\cite{CandlerUriel2025UEVF_Foundations}
+    \item \textbf{Investors:} \ELCC $\times$ Deliverability $\times$ Market Value produces a bankable mapping from physical contribution to risk-adjusted value.\cite{CandlerUriel2025CrossISO_RA_Headroom, CandlerUriel2025DeliverabilityIntoELCCPRM}
+    \item \textbf{Regulators:} Standardized \VOLL reduces ISO-to-ISO comparability gaps and makes the implied reliability adder auditable.\cite{CandlerUriel2025ModernizingRAMetrics}
+\end{itemize}
+
+\section{Unit Reconciliation Table}
+\begin{table}[H]
+\centering
+\caption*{Metric Expression, Common Units, Conversion Path}
+\scriptsize
+\begin{tabularx}{\textwidth}{X X X}
+\toprule
+\bfseries Metric Expression & \bfseries Common Units & \bfseries Conversion Path \\
+\midrule
+\$/MWh (energy cost) & Energy market prices, LMPs, \VOLL $\times$ \EUE/\L & Multiply by annual MWh load $\to$ \$/yr; divide by capacity (MW) $\to$ \$/MW-yr \\
+\$/MW-yr (capacity cost) & Capacity additions, \PRM\ procurement & Divide by annual hours (8,760) $\times$ load factor $\to$ \$/MWh equivalent \\
+\$/yr (absolute cost) & Total system reliability cost & Divide by MWh load $\to$ \$/MWh; divide by MW \PRM\ $\to$ \$/MW-yr \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Double-Count Guardrails}
+To avoid overlapping costs in integrated valuation:
+\begin{enumerate}
+    \item \textbf{Deliverability vs.\ Transmission:} If \ELCC is already derated for transmission limits, do not also add full upgrade costs as a separate surcharge.\footnote{UEVF treats deliverability as an accreditation constraint; separately adding the same constraint as a full cost adder risks charging twice for the same binding limitation. See \cite{CandlerUriel2025DeliverabilityIntoELCCPRM}.}
+    \item \textbf{\PRM\ vs.\ \MRV:} Ensure \MRV\ calculations use the baseline \PRM\ as reference---avoid charging twice for the same adequacy buffer.\cite{CandlerUriel2025RAMath}
+    \item \textbf{Storage vs.\ Reliability:} Storage providing firming should be valued either as a reliability offset or as a standalone \ASCDE\ resource---not both.\footnote{UEVF’s accounting principle is that each physical effect (energy shifting, capacity contribution, avoided EUE) should enter valuation once, at the most decision-relevant layer. See \cite{CandlerUriel2025UEVF_Foundations}.}
+\end{enumerate}
+
+\textbf{Numerical Illustration:} Suppose a 100 MW solar unit is derated by deliverability to 60 MW. If planners also add \$100M of transmission surcharge, \ASCDE inflates by 15--20 \$/MWh. Guardrails prevent such double counting.\cite{CandlerUriel2025DeliverabilityIntoELCCPRM}
+
+\section{Marginal Reliability Value (\MRV) Box}
+Formally:
+\[
+\MRV = - \frac{\partial \EUE}{\partial \Cap} \times \VOLL
+\]
+\begin{itemize}
+    \item \textbf{Units:} \$/MW-yr
+    \item \textbf{Meaning:} Dollar value of outage cost avoided per added MW of firm capacity.
+    \item \textbf{Optimal Condition:} At efficient \PRM, $\text{MC}_{\text{capacity}} = \MRV$.\cite{CandlerUriel2025RAMath}
+\end{itemize}
+\textbf{Worked Example:}
+\begin{itemize}
+    \item Adding 100 MW reduces \EUE by 50 MWh/yr $\to$ 0.5 MWh/yr per MW.
+    \item With \VOLL = \$20,000/MWh:
+    \[
+    \MRV = 0.5 \times 20{,}000 = 10{,}000 \, \$/\text{MW-yr}
+    \]
+    \item If CT capacity costs \$80,000/MW-yr, the system is overbuilt---capacity costs exceed marginal reliability value.\footnote{This example illustrates the decision-rule logic rather than representing any particular market outcome. The general rule is derived in UEVF reliability-cost integration. See \cite{CandlerUriel2025RAMath, CandlerUriel2025UEVF_Foundations}.}
+\end{itemize}
+
+\section{Marginal and Average Reliability Value (\MRV)}
+\subsection*{Marginal Reliability Value}
+\[
+\MRV = - \frac{\partial \EUE}{\partial \Capacity} \times \VOLL
+\]
+\subsection*{Average Reliability Value}
+\[
+\text{Avg.\ RV} = \frac{\EUE \times \VOLL}{\text{Capacity shortfall (MW)}}
+\]
+Provides system-wide adequacy pricing, complementing the marginal view.\cite{CandlerUriel2025RAMath}
+
+\section{Regional / ISO Comparability}
+\begin{itemize}
+    \item \textbf{PJM:} Uses IRM and UCAP.\footnote{UEVF’s interconnection-to-reliability and ARQ mapping is designed to translate probabilistic outcomes into procurement priorities even under UCAP-style accreditation. See \cite{CandlerUriel2025InterconnectionToReliability, CandlerUriel2025ComparativeARQ}.}
+    \item \textbf{CAISO:} Relies heavily on \ELCC\ in RA.\footnote{UEVF treats CAISO-style ELCC accreditation as one admissible mapping from physical capability to adequacy contribution; the crosswalk then monetizes the implied reliability risk to compare portfolios on a common delivered-cost basis. See \cite{CandlerUriel2025CrossISO_RA_Headroom, CandlerUriel2025UEVF_Foundations}.}
+    \item \textbf{ERCOT:} Energy-only; adequacy tracked via LOLP/EUE.\footnote{UEVF is explicitly designed to remain valid under energy-only designs by anchoring valuation in probabilistic adequacy outputs (LOLP/LOLE/EUE) rather than any specific procurement construct. See \cite{CandlerUriel2025CrossISO_RA_Headroom, CandlerUriel2025RAMath}.}
+\end{itemize}
+\textbf{UEVF Advantage:} Provides a single valuation lens across methods by translating each ISO’s adequacy outputs into a common monetized reliability term and then into delivered-cost (\ASCDE).\cite{CandlerUriel2025UEVF_Foundations}
+
+\section{Reference Ranges Table}
+\begin{table}[H]
+\centering
+\caption*{Typical Ranges for Adequacy Metrics}
+\footnotesize
+\begin{tabularx}{\textwidth}{L{0.25\textwidth} C{0.25\textwidth} X}
+\toprule
+\textbf{Metric} & \textbf{Typical Range} & \textbf{Reference} \\
+\midrule
+\ELCC & 20--70\% of nameplate & ISO RA manuals\footnote{The ELCC range is intentionally broad because it is technology-, location-, and correlation-dependent (weather-year set, coincidence with net peak, and deliverability constraints). UEVF uses ELCC as an accreditation interface, not as a stand-alone economic metric. See \cite{CandlerUriel2025CrossISO_RA_Headroom, CandlerUriel2025DeliverabilityIntoELCCPRM}.} \\
+\PRM & 12--18\% of peak load & NERC/ISO standards\footnote{UEVF treats \PRM\ as a control knob whose validity is judged by probabilistic outcomes (LOLE/EUE). This prevents ``reserve margin theater'' where \PRM\ increases do not translate into lower tail risk. See \cite{CandlerUriel2025RAMath, NERC2018ProbAdequacyMeasures}.} \\
+\LOLE & $\le$ 0.1 days/yr & NERC adequacy criterion\footnote{The canonical U.S.\ adequacy target is commonly stated as 0.1 days/year. UEVF does not assume this is optimal; it instead converts the implied tail risk into a monetized term and compares the marginal cost of tightening/relaxing the target. See \cite{NERC2018ProbAdequacyMeasures, CandlerUriel2025RAMath}.} \\
+\EUE & 0.01--0.1\% of load & NERC guidelines\footnote{EUE ranges are system-specific (fuel security, outage correlation, weather volatility, and transmission constraints). UEVF uses \EUE\ as the severity channel and monetizes it via \VOLL\ to form $\RV=\EUE\times\VOLL$. See \cite{NERC2018ProbAdequacyMeasures, CandlerUriel2025UEVF_Foundations}.} \\
+\VOLL & \$10k--25k/MWh & DOE/FERC harmonization\footnote{UEVF recommends publishing a standard \VOLL\ baseline with explicit sensitivity bands (and, where possible, sectoral weights) to make the reliability adder auditable and cross-ISO comparable. See \cite{CandlerUriel2025ModernizingRAMetrics, CandlerUriel2025UEVF_Foundations}.} \\
+\ASCDE & \$50--150/MWh delivered & UEVF simulations\footnote{Illustrative band shown for intuition only; realized \ASCDE\ depends on the portfolio, the adequacy constraint, and the implied reliability adder. UEVF’s core point is the unit-consistent integration: $(C+\EUE\times\VOLL)/L$. See \cite{CandlerUriel2025UEVF_Foundations, CandlerUriel2025RAMath}.} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Dynamic Resources}
+The increasing role of flexible resources requires explicit integration in the UEVF framework:
+\begin{itemize}
+    \item \textbf{Storage:} Alters the temporal distribution of unserved energy by shifting surplus energy into peak periods. Its reliability value is not only its nameplate capacity but the reduction in \EUE\ tail risk, which can be quantified as an effective decrease in the reliability adder.\footnote{In UEVF terms, storage earns value through its marginal impact on severity (reducing \EUE) and, where applicable, on frequency (reducing \LOLE), subject to deliverability and duration constraints. See \cite{CandlerUriel2025UEVF_Foundations, CandlerUriel2025RAMath}.}
+    \item \textbf{Demand Response (DR):} Provides event-triggered capacity that directly reduces the probability of loss-of-load events. Because DR can target the highest-\VOLL\ hours, its marginal reliability value (\MRV) often exceeds that of traditional supply-side capacity.\footnote{UEVF’s DR valuation logic is to estimate $\MRV=-\VOLL\,\partial \EUE/\partial x$ for DR programs, with particular attention to dispatchability during scarcity and measurement/verification constraints. See \cite{CandlerUriel2025ValuingDSR_RA, CandlerUriel2025RAMath}.}
+    \item \textbf{Distributed Energy Resources (DERs):} Improve local deliverability, particularly in load pockets where transmission limits constrain \ELCC. When DERs defer substation or feeder upgrades, their contribution to lowering \ASCDE\ is twofold: avoided infrastructure costs and reduced unserved energy.\footnote{UEVF treats deliverability as an accreditation constraint and emphasizes avoiding double-counting between (i) ELCC derates and (ii) explicit transmission cost adders. See \cite{CandlerUriel2025DeliverabilityIntoELCCPRM, CandlerUriel2025UEVF_Foundations}.}
+    \item \textbf{Hybrid Portfolios:} Co-optimized resources (e.g., solar + storage) should be valued for their combined effect on \PRM, \LOLE, and \EUE, not just their independent attributes.\footnote{UEVF encourages portfolio-level valuation because correlation structure and operational coupling can dominate the marginal adequacy contribution of any single component. See \cite{CandlerUriel2025CrossISO_RA_Headroom, CandlerUriel2025UEVF_Foundations}.}
+\end{itemize}
+\noindent \textit{Implication:} UEVF ensures that non-traditional resources are not undervalued by narrow capacity metrics and are instead recognized for their probabilistic impact on adequacy risk.\cite{CandlerUriel2025UEVF_Foundations}
+
+\section{Executive Translation}
+\emph{In plain terms:}
+\begin{itemize}
+    \item \PRM\ and \ELCC\ tell us how much firm capacity the system requires.
+    \item \LOLE\ and \EUE\ tell us how often the grid is expected to fail, and by how much.
+    \item \VOLL\ tells us how costly those failures are to consumers and society.
+    \item \ASCDE\ then condenses these engineering and economic signals into a single metric (\$/MWh delivered) that is understandable and actionable across stakeholder groups.\footnote{UEVF’s crosswalk is built to remove unit ambiguity: it converts probabilistic adequacy outcomes into a monetized reliability term and then integrates this with system costs in a single delivered-cost metric. See \cite{CandlerUriel2025UEVF_Foundations, CandlerUriel2025RAMath}.}
+\end{itemize}
+This translation enables \textbf{policymakers, planners, regulators, and investors} to work from a common language where adequacy risk, reliability value, and system cost can be directly compared.\cite{CandlerUriel2025UEVF_Foundations}
+
+\section{Uncertainty and Confidence Bands}
+All adequacy outputs are random variables driven by weather, demand, and forced outage uncertainty. Reporting point estimates alone (e.g., $\hat{\EUE}$, $\hat{\ELCC}$) can mislead investment and policy decisions. We recommend quantifying uncertainty at three layers:\footnote{UEVF’s reliability module is explicitly probabilistic; presenting uncertainty bands is part of making adequacy policy auditable rather than rhetorical. See \cite{CandlerUriel2025RAMath, NERC2018ProbAdequacyMeasures}.}
+\begin{enumerate}
+    \item \textbf{Sampling variability (finite weather-years):} If $\hat{\EUE}$ is computed from $n$ simulated weather years with sample standard deviation $\sigma_{\EUE}$, a 95\% confidence band is
+    \[
+        \hat{\EUE} \;\pm\; 1.96 \cdot \frac{\sigma_{\EUE}}{\sqrt{n}}.
+    \]
+    Likewise, if resource accreditation returns $\hat{\ELCC}$ with standard deviation $\sigma_{\ELCC}$ across weather-years or outage seeds, report $\hat{\ELCC} \pm 1.96\,\sigma_{\ELCC}/\sqrt{n}$.
+    \item \textbf{Process uncertainty (model + parameter risk):} Use parametric sensitivity sweeps or Bayesian posteriors for forced-outage rates, load elasticities, correlation structure (wind/solar/outages), and transmission limits. Aggregate via \emph{Bayesian model averaging} or scenario weights.\footnote{UEVF treats correlation structure and deliverability as first-order drivers of adequacy outcomes; sensitivity sweeps are required to avoid false precision. See \cite{CandlerUriel2025CrossISO_RA_Headroom, CandlerUriel2025DeliverabilityIntoELCCPRM}.}
+    \item \textbf{Tail uncertainty (extremes):} Use long climate records or reanalysis (e.g., 30--40 weather-years) and compute quantiles for adequacy outcomes: $\text{VaR}_{\alpha}$ and $\text{CVaR}_{\alpha}$ for outage cost.\footnote{The monetized reliability term is typically dominated by tail events; UEVF therefore recommends explicit tail reporting (quantiles / CVaR) rather than only mean outcomes. See \cite{CandlerUriel2025RAMath, CandlerUriel2025UEVF_Foundations}.}
+\end{enumerate}
+
+\noindent\textbf{Uncertainty propagation into Reliability Value and \ASCDE.} Let $\RV = \EUE \times \VOLL$. For small-noise approximations, the delta method gives
+\[
+\operatorname{Var}(\RV) \;\approx\; \mu_{\VOLL}^{2}\operatorname{Var}(\EUE) \;+\; \mu_{\EUE}^{2}\operatorname{Var}(\VOLL) \;+\; 2\,\mu_{\VOLL}\mu_{\EUE}\,\operatorname{Cov}(\EUE,\VOLL),
+\]
+where $\mu_{\EUE}=\mathbb{E}[\EUE]$, $\mu_{\VOLL}=\mathbb{E}[\VOLL]$. If $\VOLL$ is policy-fixed, the last two terms vanish.\footnote{When \VOLL\ is administratively set, the dominant uncertainty channel is the adequacy outcome itself (weather-years, outage correlation, and deliverability). UEVF therefore prioritizes uncertainty quantification for $\EUE$ and $\LOLE$. See \cite{CandlerUriel2025RAMath, NERC2018ProbAdequacyMeasures}.}
+
+For system load $L$ (MWh/yr), the reliability adder is $\RV/L$. Its variance propagates as
+\[
+\operatorname{Var}\!\left(\frac{\RV}{L}\right) \;=\; \frac{1}{L^{2}}\,\operatorname{Var}(\RV).
+\]
+Hence a 95\% CI for the reliability adder is
+\[
+\frac{\hat{\RV}}{L} \;\pm\; 1.96 \cdot \frac{\widehat{\sigma}_{\RV}}{L}.
+\]
+
+\noindent\textbf{Bootstrap protocol (recommended):}
+\begin{enumerate}
+    \item Draw $B$ bootstrap resamples of weather-years (with replacement) from the historical pool or synthetic generator.
+    \item For each $b=1,\dots,B$, recompute $\EUE^{(b)}$, $\ELCC^{(b)}$, $\RV^{(b)}=\EUE^{(b)}\cdot \VOLL$ and $\ASCDE^{(b)}$.
+    \item Form percentile intervals (e.g., 2.5\%/97.5\%) for each metric to report robust uncertainty bands.\footnote{UEVF uses bootstrapping as a practical default because many adequacy models are simulation-based and do not admit closed-form sampling distributions. See \cite{CandlerUriel2025RAMath, CandlerUriel2025UEVF_Foundations}.}
+\end{enumerate}
+
+\noindent\textbf{Coverage guidance.} Use at least 20--30 independent weather-years;\\
+include spatial dependence (wind/solar/load) via copulas or reanalysis fields;\\
+include transmission and outage correlations; and validate against historical scarcity events.\\
+This guards against underestimating tail risk that dominates monetized reliability.\footnote{UEVF’s reliability monetization is intentionally sensitive to rare events; insufficient weather-year coverage will bias \EUE downward and understate the implied reliability adder. See \cite{CandlerUriel2025RAMath, NERC2018ProbAdequacyMeasures}.}
+
+\section{Decision Rule: Optimization, Duals, and Capacity Price}
+We formalize the UEVF decision rule by minimizing system cost per delivered MWh subject to an adequacy constraint. Let $x \in \mathbb{R}^{K}_{+}$ denote investment levels across $K$ resource classes (generation, storage, DR, transmission proxies). Let
+\[
+C(x) \;=\; C_{\text{cap}}(x) + C_{\text{op}}(x) + C_{\text{tx}}(x),
+\qquad \RV(x) \;=\; \VOLL \cdot \EUE(x),
+\]
+and annual load $L$ (MWh/yr). The risk-neutral \ASCDE\ optimization is:
+\[
+\min_{x \ge 0}\;\; \ASCDE(x) \;=\; \frac{C(x) + \RV(x)}{L}
+\quad \text{s.t.} \quad \LOLE(x) \;\le\; \tau,
+\]
+where $\tau$ is the adequacy target (e.g., $\tau = 0.1$ days/yr).\footnote{This formulation matches the UEVF reliability-cost integration: treat adequacy as a probabilistic constraint and monetize residual risk through $\RV=\VOLL\cdot\EUE$. See \cite{CandlerUriel2025RAMath, CandlerUriel2025UEVF_Foundations}.}
+
+\noindent\textbf{Lagrangian and KKT conditions.} The Lagrangian is
+\[
+\mathcal{L}(x,\lambda) \;=\; \frac{C(x) + \RV(x)}{L} \;+\; \lambda \,\big(\LOLE(x) - \tau\big), \qquad \lambda \ge 0.
+\]
+At an interior optimum $x^{\star}$ with multiplier $\lambda^{\star}$, the first-order condition for each resource $i$ is
+\[
+\frac{1}{L}\left(\frac{\partial C}{\partial x_i} + \VOLL\,\frac{\partial \EUE}{\partial x_i}\right) \;+\; \lambda^{\star}\,\frac{\partial \LOLE}{\partial x_i} \;=\; 0.
+\]
+Rearranging,
+\[
+\underbrace{\frac{\partial C}{\partial x_i}}_{\text{MC}_i} \;=\; -\,\VOLL\,\frac{\partial \EUE}{\partial x_i} \;-\; L\,\lambda^{\star}\,\frac{\partial \LOLE}{\partial x_i}.
+\]
+Define the \emph{marginal reliability value} of resource $i$ as
+\[
+\MRV_i \;=\; -\,\VOLL\,\frac{\partial \EUE}{\partial x_i},
+\]
+and the \emph{shadow price of adequacy} (dual variable) $\lambda^{\star}$ as the capacity price per unit of LOLE reduction:
+\[
+p_{\text{cap}} \;\equiv\; L\,\lambda^{\star}.
+\]
+Then the KKT condition reads:
+\[
+\text{MC}_i \;=\; \MRV_i \;+\; p_{\text{cap}}\,\left(-\,\frac{\partial \LOLE}{\partial x_i}\right),
+\]
+i.e., at optimum the marginal cost equals the sum of (i) monetized EUE reduction and (ii) the monetized LOLE reduction via the dual price. If the adequacy constraint is slack, $\lambda^{\star}=0$ and the \emph{decision rule} simplifies to
+\[
+\boxed{\;\text{Invest in $i$ if }\;\text{MC}_i \;<\; \MRV_i \;=\; -\,\VOLL\,\frac{\partial \EUE}{\partial x_i}\;.}
+\]
+This generalizes to portfolios: pick the vector $x$ such that the marginal conditions hold across resources, equalizing net marginal value where binding.\footnote{UEVF uses this condition as the auditable bridge between engineering outcomes and economic selection: increase adequacy only until marginal cost equals marginal monetized reliability benefit. See \cite{CandlerUriel2025RAMath}.}
+
+\noindent\textbf{Market interpretation.} In an efficient capacity market, the clearing capacity price should equal the system shadow price $p_{\text{cap}}$. The product $\left(-\partial \LOLE/\partial x_i\right)$ is the accredited contribution (akin to ELCC) to meeting the LOLE standard. Thus, UEVF provides both a planning rule and a market-consistent pricing interpretation.\footnote{This is the core translation principle: a planning dual variable corresponds to a market-clearing price when the market is correctly designed to internalize the adequacy constraint. See \cite{CandlerUriel2025UEVF_Foundations, CandlerUriel2025CrossISO_RA_Headroom}.}
+
+\section{Stress-Case Scenario: Quantiles, VaR, and CVaR}
+To quantify tail risk, we recommend reporting quantiles of outage cost and the induced reliability adder. Let the random annual outage cost be $Z = \VOLL \cdot \EUE$. For level $\alpha \in (0,1)$, define the value-at-risk and conditional value-at-risk:
+\[
+\mathrm{VaR}_{\alpha}(Z) \;=\; \inf\{ z \mid \mathbb{P}(Z \le z) \ge \alpha \},
+\qquad
+\mathrm{CVaR}_{\alpha}(Z) \;=\; \mathbb{E}[ Z \mid Z \ge \mathrm{VaR}_{\alpha}(Z) ].
+\]
+A risk-aware \ASCDE\ may be defined as
+\[
+\ASCDE_{\lambda,\alpha} \;=\; \frac{C(x)}{L} \;+\; \frac{\mathbb{E}[Z]}{L} \;+\; \lambda \cdot \frac{\mathrm{CVaR}_{\alpha}(Z)}{L},
+\]
+where $\lambda \ge 0$ encodes risk aversion to extreme events.\footnote{UEVF’s risk-aware extension recognizes that average \EUE\ can underprice catastrophic scarcity; adding CVaR makes tail exposure explicit and decision-relevant. See \cite{CandlerUriel2025RAMath, CandlerUriel2025UEVF_Foundations}.}
+
+\noindent\textbf{Calibrated illustration.} Annual load $L=500$ TWh. Baseline $\EUE = 0.05\%$ of load $\Rightarrow 250$ GWh/yr. Extreme heatwave raises $\EUE$ to $1.0\%$ $\Rightarrow 5{,}000$ GWh/yr. With $\VOLL=\$20{,}000$/MWh:
+\[
+\mathbb{E}[Z] \approx 250{,}000 \,\text{MWh} \times 20{,}000 = \$5 \,\text{B/yr}
+\quad\Rightarrow\quad
+\text{Adder} \approx \frac{5}{500} = \$10/\text{MWh}.
+\]
+At the tail,
+\[
+Z_{\text{stress}} \approx 5{,}000{,}000 \,\text{MWh} \times 20{,}000 = \$100 \,\text{B/yr}
+\quad\Rightarrow\quad
+\text{Tail adder} \approx \frac{100}{500} = \$200/\text{MWh}.
+\]
+Hence, \ASCDE\ swings by \$200/MWh solely due to tail adequacy exposure. Using $\mathrm{CVaR}_{0.95}(Z)$ in planning internalizes this risk and prevents systematic underinvestment in firm capacity or flexibility.\footnote{Illustrative arithmetic intended to show magnitude, not to claim a particular ISO outcome. The general point is that the reliability adder is dominated by tail regimes and must be reported as such. See \cite{CandlerUriel2025RAMath}.}
+
+\section{Next Steps and Research Agenda}
+To mature the crosswalk into a regulatory-grade standard, we propose:
+\begin{enumerate}
+    \item \textbf{Harmonized \VOLL\ calibration:} Develop sector- and ISO-specific \VOLL\ bands with common methodology; publish default values and sensitivity protocols. Include industrial, commercial, and residential willingness-to-pay and societal impact studies.\footnote{UEVF treats \VOLL\ as a governance parameter whose value should be transparent, defensible, and sensitivity-tested to avoid hidden policy choices inside adequacy models. See \cite{CandlerUriel2025ModernizingRAMetrics, CandlerUriel2025UEVF_Foundations}.}
+    \item \textbf{Probabilistic accreditation:} Replace point \ELCC\ with distributions $\mathcal{D}(\ELCC)$ across weather-years and outage states. Use the distribution in portfolio optimization and capacity accreditation to avoid over-crediting.\footnote{UEVF’s accreditation discipline is distributional: correlation and tail dependence can invalidate single-number ELCCs for high-VRE portfolios. See \cite{CandlerUriel2025CrossISO_RA_Headroom, CandlerUriel2025DeliverabilityIntoELCCPRM}.}
+    \item \textbf{Climate-linked tail modeling:} Integrate climate reanalysis and projections to stress \EUE/\LOLE\ under heatwaves, prolonged lulls, polar vortices, wildfire smoke, and correlated outages; maintain long-run dependence structures.\footnote{Tail sensitivity is not optional in UEVF because monetized reliability is dominated by rare regimes; climate-linked stress testing is therefore a required reporting layer. See \cite{CandlerUriel2025RAMath, CandlerUriel2025UEVF_Foundations}.}
+    \item \textbf{Risk-aware procurement:} Adopt $\ASCDE_{\lambda,\alpha}$ (CVaR-based) in RA/IRM settings to explicitly price tail risk; expose the shadow price $p_{\text{cap}}$ to capacity markets.\footnote{The central policy goal is to make the shadow price of adequacy legible and comparable, so procurement debates are expressed as cost--risk choices rather than implicit modeling assumptions. See \cite{CandlerUriel2025RAMath}.}
+    \item \textbf{Co-optimization of flexibility:} Endogenize storage, DR, and DERs in adequacy modeling (not as add-ons), with co-optimized contributions to $\partial \EUE/\partial x_i$ and $\partial \LOLE/\partial x_i$; capture transmission deferral and deliverability gains.\footnote{UEVF treats flexibility as adequacy-relevant only insofar as it moves \EUE/\LOLE; valuation must therefore be tied to the same derivatives used in MRV/dual pricing. See \cite{CandlerUriel2025UEVF_Foundations, CandlerUriel2025ValuingDSR_RA}.}
+    \item \textbf{Transparency toolchain:} Release open-source routines for (i) uncertainty propagation and bootstrapping, (ii) MRV estimation, (iii) dual-price extraction, and (iv) graph-based trace of \PRM\ $\to$ \LOLE\ $\to$ \EUE\ $\to$ \VOLL\ $\to$ \ASCDE.\footnote{This directly supports UEVF’s auditability objective: adequacy policy should be reproducible and inspectable end-to-end. See \cite{CandlerUriel2025UEVF_Foundations, CandlerUriel2025InterconnectionToReliability}.}
+\end{enumerate}
+\noindent These steps ensure \ASCDE, \PRM, \ELCC, \LOLE, and \EUE$\times$\VOLL remain a coherent, auditable valuation language as portfolios decarbonize and variability grows.\cite{CandlerUriel2025UEVF_Foundations}
+
+\section{Benchmarking Across ISOs}
+Most U.S.\ ISOs/RTOs use partial subsets of the UEVF metrics, but none apply the integrated crosswalk:\footnote{UEVF’s purpose here is not to claim any ISO is ``wrong,'' but to supply a translation layer so that differing constructs can be compared on a common monetized reliability and delivered-cost basis. See \cite{CandlerUriel2025CrossISO_RA_Headroom, CandlerUriel2025ComparativeARQ}.}
+
+\begin{table}[H]
+\centering
+\caption*{ISO Practices Compared to UEVF}
+\footnotesize
+\begin{tabularx}{\textwidth}{l L{0.25\textwidth} L{0.25\textwidth} L{0.35\textwidth}}
+\toprule
+\bfseries ISO & \bfseries Current Practice & \bfseries Missing Element & \bfseries UEVF Alignment \\
+\midrule
+CAISO & PRM + ELCC-based RA requirements & No explicit VOLL integration; no monetized risk reporting & UEVF maps PRM/ELCC directly into \EUE$\times$\VOLL, yielding cost--risk trade-offs \\
+PJM & UCAP accreditation in capacity market & No direct linkage of UCAP to probabilistic outage cost & UEVF provides probabilistic reliability value to align UCAP with \RV \\
+ERCOT & Uses \EUE\ standard (0.1 LOLE $\approx$ 2.4 hrs/yr) in planning & No harmonized \VOLL; no \ASCDE\ crosswalk & UEVF integrates EUE-based risk into \ASCDE \\
+SPP/MISO & LOLE/ELCC accreditation studies for IRM & No system-wide monetization, inconsistent \VOLL & UEVF enforces consistent monetization \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Equity and Distributional Impacts}
+The social cost of unserved load is heterogeneous:
+\begin{itemize}
+    \item \textbf{Industrial:} High outage cost due to lost production (often \$50k+/MWh).
+    \item \textbf{Commercial:} Retail and service losses, typically \$20k--\$40k/MWh.
+    \item \textbf{Residential:} Discomfort and safety risk, often estimated at \$10k--\$20k/MWh.
+\end{itemize}
+Current ISO practice applies a single scalar \VOLL. UEVF can be extended by weighting sectoral VOLLs:
+\[
+\VOLL^{\text{weighted}} = \sum_{c \in \{\text{ind, com, res}\}} w_c \cdot \VOLL_c,
+\]
+where $w_c$ are sector load shares. This yields a socially representative reliability adder and allows regulators to test alternative weights (e.g., prioritizing vulnerable populations).\footnote{UEVF’s weighted-\VOLL\ extension makes explicit that ``one-number'' \VOLL\ is a policy choice; sectoral weighting provides a transparent way to encode distributional priorities without hiding them in modeling assumptions. See \cite{CandlerUriel2025ModernizingRAMetrics, CandlerUriel2025UEVF_Foundations}.}
+
+\section{Market Integration Pathways}
+UEVF metrics map naturally into market instruments:\footnote{UEVF’s market lens is ``planning-to-pricing'': the same adequacy constraint that yields a planning dual variable can, under correct design, yield a market price signal that is consistent with monetized reliability risk. See \cite{CandlerUriel2025UEVF_Foundations, CandlerUriel2025InterconnectionToReliability}.}
+\begin{enumerate}
+    \item \textbf{Capacity Markets:} Clearing price = dual variable $p_{\text{cap}}$ from the adequacy constraint. Accredited MW = marginal \ELCC-adjusted contribution.\footnote{UEVF’s claim is interpretive: when a capacity market correctly internalizes the adequacy constraint, the clearing price should approximate the shadow price of adequacy. See \cite{CandlerUriel2025RAMath}.}
+    \item \textbf{Scarcity Pricing:} \EUE$\times$\VOLL\ defines the efficient scarcity rent. ORDCs (Operating Reserve Demand Curves) can be calibrated using the reliability adder.\footnote{UEVF frames scarcity pricing as the real-time analogue of adequacy monetization: both should be anchored in the same \VOLL\ and in probabilistic tail risk rather than ad hoc caps. See \cite{CandlerUriel2025RAMath, CandlerUriel2025UEVF_Foundations}.}
+    \item \textbf{Transmission Planning:} Deliverability-adjusted \ELCC\ links interconnection queues to adequacy directly; avoids double-counting of upgrades versus accreditation.\footnote{UEVF’s deliverability discipline is to treat transmission limits as an accreditation constraint (derating) and to avoid charging twice by also embedding the same binding constraint as a full cost adder unless it represents incremental (non-overlapping) investment. See \cite{CandlerUriel2025DeliverabilityIntoELCCPRM, CandlerUriel2025InterconnectionToReliability}.}
+\end{enumerate}
+Thus, UEVF not only provides a planning lens but a market-compatible valuation structure.\cite{CandlerUriel2025UEVF_Foundations}
+
+\section{Resilience and Black-Swan Events}
+Traditional adequacy standards (e.g., $\LOLE = 0.1$ days/yr) understate rare but catastrophic events:
+\begin{itemize}
+    \item Winter Storm Uri (ERCOT, 2021) $\to$ 20+ GW lost, multi-day outages.\footnote{UEVF uses such events as stress regimes for tail modeling: correlated outages, fuel security collapse, and duration effects that are not well-captured by average-year adequacy. See \cite{CandlerUriel2025RAMath}.}
+    \item California wildfires and smoke events $\to$ transmission deratings and forced blackouts.\footnote{In UEVF, wildfire regimes primarily enter through deliverability derates (transmission constraints) and correlated outage risk; both affect \LOLE/\EUE\ and therefore the monetized reliability adder. See \cite{CandlerUriel2025DeliverabilityIntoELCCPRM, CandlerUriel2025UEVF_Foundations}.}
+    \item Polar vortexes in MISO/PJM $\to$ correlated thermal outages + peak demand spikes.\footnote{UEVF treats correlated forced-outage risk as a first-order tail driver; adequacy models must represent common-mode failures to avoid underpricing reliability. See \cite{CandlerUriel2025RAMath, NERC2018ProbAdequacyMeasures}.}
+\end{itemize}
+We propose a resilience-adjusted \ASCDE:
+\[
+\ASCDE^{\text{res}} = \frac{C(x) + \RV(x) + \kappa \cdot Z_{\text{extreme}}}{L},
+\]
+where $Z_{\text{extreme}}$ is monetized cost of black-swan outages, and $\kappa$ encodes regulator risk-tolerance. This ensures resilience is not treated as a zero-probability externality but as a priced component of adequacy.\footnote{This extension is consistent with UEVF’s central premise: if tail risk is decision-relevant, it must appear explicitly in the valuation metric rather than being relegated to qualitative narrative. See \cite{CandlerUriel2025UEVF_Foundations, CandlerUriel2025RAMath}.}
+
+\section*{Conclusion}
+The Unified Energy Valuation Framework (UEVF) establishes a single analytic language linking
+engineering adequacy metrics and economic valuation metrics:
+\begin{itemize}
+    \item \textbf{Consistency:} \VOLL\ sensitivity, unit reconciliation, and double-count guardrails
+    ensure that adequacy costs are measured consistently across markets and resource classes.\footnote{UEVF’s accounting stance is ``one physical effect, one accounting entry'' to prevent double-charging for the same binding constraint. See \cite{CandlerUriel2025UEVF_Foundations, CandlerUriel2025DeliverabilityIntoELCCPRM}.}
+    \item \textbf{Decision Clarity:} \MRV, expressed in \$/MW-yr, provides the critical bridge between
+    probabilistic risk (\LOLE, \EUE) and economic decision rules for capacity additions.\cite{CandlerUriel2025RAMath}
+    \item \textbf{Comparability:} Regional benchmarking clarifies how PJM, CAISO, ERCOT, and SPP differ
+    in accreditation and risk treatment, while UEVF offers a harmonized, monetized basis for comparison.\cite{CandlerUriel2025CrossISO_RA_Headroom, CandlerUriel2025UEVF_Foundations}
+    \item \textbf{Dynamic Integration:} Storage, demand response, and distributed resources are embedded
+    as core adequacy tools, credited not only for average shifting but for reducing tail-risk exposure.\cite{CandlerUriel2025ValuingDSR_RA, CandlerUriel2025UEVF_Foundations}
+    \item \textbf{Resilience:} Stress-case scenarios and resilience adders extend adequacy valuation
+    beyond ``0.1 day/year'' planning targets, capturing the economic gravity of black-swan events.\cite{CandlerUriel2025RAMath}
+    \item \textbf{Equity:} The framework accommodates differentiated \VOLL\ by customer class, ensuring
+    distributional fairness in how outage costs are measured and mitigated.\cite{CandlerUriel2025ModernizingRAMetrics}
+\end{itemize}
+
+\noindent In sum, \ASCDE, \PRM, \ELCC, \LOLE, and \EUE$\times$\VOLL\ can be read as
+\textbf{one coherent valuation language}---rigorous in theory, transparent in practice,
+and resilient to future system stresses. This crosswalk not only provides a technical foundation
+for regulatory reform, resource adequacy planning, and investment screening, but also a policy-ready blueprint for managing reliability in systems with rising penetrations of variable renewables.\cite{CandlerUriel2025UEVF_Foundations}
+
+\newpage
+
+\section{Additional References}
+\label{sec:additional-references}
+
+The following references were consulted in developing the definitions, crosswalk logic, and modeling conventions used throughout this manuscript, but were not always cited explicitly in-text. They are listed here for completeness and auditability.
+
+\subsection*{Internal / Nous (2025)}
+\begin{itemize}
+    \item Justin Candler and Uriel (2025). \emph{Unified Energy Valuation Framework (UEVF): Foundations and Applications}. Nous Enterprises LLC. (Internal report). Note: Defines ASCDE, develops the six-module framework, and establishes reliability--market integration.
+    \item Justin Candler and Uriel (2025). \emph{Valuing Demand-Side Resources Under Resource Adequacy Constraints}. Nous Enterprises LLC. (Internal report). Note: Extends the UEVF Reliability Module to EE/DR, quantifying approximately 64 GW untapped DR capacity.
+    \item Justin Candler and Uriel (2025). \emph{Interconnection-to-Reliability: Integrating Probabilistic Cost Signals and Market Design}. Nous Enterprises LLC. (Internal report). Note: Connects ASCDE to interconnection fast-tracks/ARQ, mapping $\Delta$LOLE to ARQ priority.
+    \item Justin Candler and Uriel (2025). \emph{Comparative Analysis of Accelerated Resource Adequacy Queues}. Nous Enterprises LLC. (Internal report). Note: Cross-ISO application of ARQ; finance and design evidence showing WACC and NPV impacts.
+    \item Justin Candler and Uriel (2025). \emph{Accelerated Resource Adequacy Queues: Aligning Grid Interconnections with Urgent Reliability Needs}. Nous Enterprises LLC. (Internal report). Note: Policy capstone linking ARQ triggers, FERC Order 2023, ISO tariffs, and AI-driven load growth.
+\end{itemize}
+
+\subsection*{Specialized Technical Extensions (2025)}
+\begin{itemize}
+    \item Justin Candler and Uriel (2025). \emph{Integrating Transmission-Constrained Deliverability into ELCC \& PRM within UEVF}. Nous Research. (Technical report). Note: Derives deliverability-adjusted ELCC/PRM and transmission cost adders; connects to ASCDE reliability cost terms.
+    \item Justin Candler and Uriel (2025). \emph{Cross-ISO Resource Adequacy Study: From Planning Reserves to Usable Headroom}. Nous Enterprises LLC. (Internal report). Note: Formalizes accreditation $\times$ deliverability framework; compares PJM, CAISO, ERCOT, and MISO constructs.
+    \item Justin Candler and Uriel (2025). \emph{Modernizing Resource Adequacy Metrics: LOLE, EUE, and the Value of Lost Load (VOLL) in MISO and Beyond}. Nous Enterprises LLC. (Internal report).
+    \item Justin Candler and Uriel (2025). \emph{Resource Adequacy Math: Deriving Reliability-Constrained Cost Metrics}. Nous Enterprises LLC. (Internal report).
+\end{itemize}
+
+\subsection*{External References}
+\begin{itemize}
+    \item North American Electric Reliability Corporation (2018). \emph{Probabilistic Adequacy and Measures}. North American Electric Reliability Corporation, Atlanta, GA. (Report).
+    \item Federal Energy Regulatory Commission (2023). \emph{Order No. 2023: Improvements to Generator Interconnection Procedures and Agreements}. Federal Energy Regulatory Commission, Washington, DC. (Final rule/order).
+    \item Midcontinent Independent System Operator (2023). \emph{Loss of Load Expectation (LOLE) Study Report}. Midcontinent Independent System Operator, Carmel, IN. (Report).
+    \item California Independent System Operator (2024). \emph{Summer Loads and Resources Assessment}. California Independent System Operator, Folsom, CA. (Report).
+    \item Electric Reliability Council of Texas (2024). \emph{Planning Guide}. Electric Reliability Council of Texas, Austin, TX. (Guide).
+    \item United States Department of Energy (2023). \emph{Pathways to Commercial Liftoff: Virtual Power Plants}. United States Department of Energy, Washington, DC. (Report).
+    \item National Renewable Energy Laboratory (2022). \emph{Standard Scenarios Report: A U.S. Electricity Sector Outlook}. National Renewable Energy Laboratory, Golden, CO. (Report).
+\end{itemize}
+
+\newpage
+\appendix
+\section{Supplemental Figures}
+\addcontentsline{toc}{section}{Appendix A: Supplemental Figures}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+% LEFT AXIS: EUE (risk)
+\begin{axis}[
+    width=0.92\textwidth,height=7cm,
+    xlabel={Planning Reserve Margin (\%)},
+    xmin=8,xmax=22,
+    ymin=1e2,ymax=1e5,
+    ymode=log,
+    ylabel={EUE (MWh/yr)},
+    legend style={at={(0.03,0.97)},anchor=north west,fill=white,draw=black},
+    axis y line*=left,
+    grid=major,
+]
+% EUE curve (explicit coordinates; no table)
+\addplot[thick,blue,mark=none]
+  coordinates {(9,70000) (11,30000) (13,12000) (15,5000) (17,2200) (19,1200) (21,700)};
+\addlegendentry{EUE (risk)}
+\end{axis}
+
+% RIGHT AXIS: capacity cost
+\begin{axis}[
+    width=0.92\textwidth,height=7cm,
+    xmin=8,xmax=22,
+    axis y line*=right,
+    axis x line=none,
+    ylabel={Annualized Capacity Cost (\$/MW-yr)},
+    ymin=0,ymax=120000,
+]
+% Cost curve (explicit coordinates; no table)
+\addplot[thick,red,mark=none,dashed]
+  coordinates {(9,20000) (11,35000) (13,50000) (15,65000) (17,80000) (19,95000) (21,110000)};
+% Optimum marker
+\addplot[only marks,mark=*,mark size=2.5pt,black] coordinates {(15,65000)};
+\node[anchor=south east] at (axis cs:15,65000) {Optimum: MRV = MC};
+\end{axis}
+\end{tikzpicture}
+\caption{Cost–risk trade-off curve: as PRM rises, unserved energy (EUE, left axis) declines while annualized capacity cost (right axis) rises. The optimal adequacy point is at MRV = MC, where the value of avoided outages equals marginal capacity cost.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.92\textwidth,height=7cm,
+    xlabel={EUE share of load, $s$},
+    ylabel={Reliability Adder (\$/MWh)},
+    xmin=0,xmax=0.022,
+    ymin=0,ymax=520,
+    xtick={0,0.005,0.010,0.015,0.020},
+    ytick={0,100,200,300,400,500},
+    legend style={at={(0.02,0.98)},anchor=north west,fill=white,draw=black},
+    grid=both,
+]
+\addplot[thick,blue] coordinates {(0,0) (0.02, 200)};   \addlegendentry{VOLL = \$10{,}000/MWh}
+\addplot[thick,orange] coordinates {(0,0) (0.02, 340)}; \addlegendentry{VOLL = \$17{,}000/MWh}
+\addplot[thick,green!60!black] coordinates {(0,0) (0.02, 400)}; \addlegendentry{VOLL = \$20{,}000/MWh}
+\addplot[thick,red] coordinates {(0,0) (0.02, 500)};   \addlegendentry{VOLL = \$25{,}000/MWh}
+\end{axis}
+\end{tikzpicture}
+\caption{Reliability adder (Dollars per MWh) grows linearly with the fraction of unserved load (s = EUE/Load) and scales directly with the assumed VOLL. Demonstrates how monetized reliability cost is highly sensitive to outage frequency and severity.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.92\textwidth,height=7cm,
+    ybar=6pt,
+    bar width=12pt,
+    % use simple keys and set the pretty labels separately
+    symbolic x coords={EUE,RV,dASCDE},
+    xtick=data,
+    xticklabels={EUE (GWh), RV (\$B/yr), $\Delta$ASCDE (\$/MWh)},
+    ymin=0,
+    ylabel={Magnitude (units shown on x labels)},
+    legend style={at={(0.5,1.05)},anchor=south,legend columns=-1,fill=white,draw=black},
+    nodes near coords,
+    nodes near coords align={vertical},
+    enlarge x limits=0.2,
+    grid=major,
+    tick label style={font=\small},
+]
+% Baseline: 0.05% of 500 TWh = 250 GWh; RV = 5 B; dASCDE = $10/MWh
+\addplot[fill=blue!60] coordinates {(EUE,250) (RV,5) (dASCDE,10)};
+\addlegendentry{Baseline}
+% Stress: 1.0% of 500 TWh = 5000 GWh; RV = 100 B; dASCDE = $200/MWh
+\addplot[fill=red!70] coordinates {(EUE,5000) (RV,100) (dASCDE,200)};
+\addlegendentry{Stress Case}
+\end{axis}
+\end{tikzpicture}
+\caption{Resilience stress test: tail events (e.g., heatwaves) dominate outage cost, raising ASCDE by orders of magnitude. Illustrates how rare extreme events can shift valuation from single-digit to hundreds of Dollars per MWh.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.95\textwidth,height=7cm,
+    ybar=5pt,
+    bar width=10pt,
+    enlarge x limits=0.08,
+    symbolic x coords={CAISO,PJM,ERCOT,SPP,MISO},
+    xtick=data,
+    ymin=0,ymax=1.15,
+    ylabel={Normalized presence (0--1)},
+    legend style={at={(0.5,1.05)},anchor=south,legend columns=-1,fill=white,draw=black},
+    grid=major,
+    nodes near coords,
+    nodes near coords style={font=\scriptsize},
+]
+\addplot[fill=gray!50] coordinates {(CAISO,1) (PJM,1) (ERCOT,0.8) (SPP,1) (MISO,1)};
+\addlegendentry{PRM/ELCC in practice}
+\addplot[fill=blue!60] coordinates {(CAISO,0.2) (PJM,0.3) (ERCOT,0.2) (SPP,0.1) (MISO,0.1)};
+\addlegendentry{Monetization (\VOLL integration)}
+\addplot[fill=green!60!black] coordinates {(CAISO,0.5) (PJM,0.5) (ERCOT,0.4) (SPP,0.4) (MISO,0.4)};
+\addlegendentry{UEVF crosswalk completeness}
+\end{axis}
+\end{tikzpicture}
+\caption{Regional benchmarking: CAISO, PJM, ERCOT, SPP, and MISO compared. Most ISOs apply PRM/ELCC accreditation, but few monetize EUE through VOLL. UEVF provides the missing crosswalk by harmonizing adequacy, risk, and cost across markets.}
+\end{figure}
+
+\newpage
+
+
+
+\bibliographystyle{plain} % or plainnat/ieeetr/etc.
+\bibliography{references} 
+
+
+\end{document}
