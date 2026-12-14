@@ -1,0 +1,40 @@
+{
+  "schema": "nous.energy.artifact-catalog.v1",
+  "as_of": "2026-12-13 America/Detroit",
+  "repository": "nousentllc/UEVF-Crosswalk_TP-001",
+  "default_branch_commit_before_reconciliation": "bdd0778520ba311ba0a95ad6697b0b8ffe9a99cc",
+  "scope": "PDF, TeX, DOC/DOCX and bibliography inventory; explicitly named branch variants. Not a whole-repository mirror or proof replay.",
+  "main_artifacts": [
+    {
+      "path": "main.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e0fb4606ee94d0ca4e654c9bb82f8f3c5f5acb2f",
+      "size": 56958,
+      "url": "https://api.github.com/repos/nousentllc/UEVF-Crosswalk_TP-001/git/blobs/e0fb4606ee94d0ca4e654c9bb82f8f3c5f5acb2f",
+      "ref": "bdd0778520ba311ba0a95ad6697b0b8ffe9a99cc",
+      "branch": "main"
+    },
+    {
+      "path": "references.bib",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8be8fc57e6a8b5e050ef5fb232f060807aee1483",
+      "size": 6187,
+      "url": "https://api.github.com/repos/nousentllc/UEVF-Crosswalk_TP-001/git/blobs/8be8fc57e6a8b5e050ef5fb232f060807aee1483",
+      "ref": "bdd0778520ba311ba0a95ad6697b0b8ffe9a99cc",
+      "branch": "main"
+    }
+  ],
+  "additional_unique_branch_artifacts": [],
+  "new_preserved_artifacts": [],
+  "compilation_gaps": [
+    {
+      "source_path": "main.tex",
+      "status": "not_rebuilt",
+      "reason": "! LaTeX Error: File `siunitx.sty' not found.",
+      "exit_code": 12
+    }
+  ],
+  "historical_rule": "Preservation is not endorsement or supersession. Private drafts retain their original privacy."
+}
