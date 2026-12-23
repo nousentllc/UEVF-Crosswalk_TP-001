@@ -1,5 +1,33 @@
 # UEVF Crosswalk — Valuation Metrics Translation Layer - TP-001
 
+## Research guide
+
+Reviewed 23 December 2026 · [Source revision 054c22417](https://github.com/nousentllc/UEVF-Crosswalk_TP-001/tree/054c22417b67929a29348c18f1a4cec72650b1b0)
+
+### Manuscript and publication
+
+[UEVF valuation crosswalk · TP-001](main.tex) is available as manuscript source. The [catalog](docs/ARTIFACT_CATALOG.md) records the gap in compiled coverage.
+
+### Findings and implications
+
+The crosswalk puts capital, energy and reliability terms on comparable units before adding them to a cost ledger.
+
+### Verification and Lean coverage
+
+Worked conversions and the unit reconciliation table allow an arithmetic check. This repository contains no Lean proof files.
+
+### Negative results and counterexamples
+
+Converting units cannot eliminate a scarcity cost already embedded in another term.
+
+### Open questions
+
+Which market credits overlap with an explicit outage-cost term in a given application?
+
+### Versions and reproduction
+
+Follow one worked example through the unit table, then repeat the double-count check at a second outage valuation. [Recorded file identities](docs/artifact-manifest-2026-12-13.json)
+
 ## Manuscripts and preservation · December 13, 2026
 
 [Manuscript and PDF catalog](docs/ARTIFACT_CATALOG.md) · [File identities and compilation gaps](docs/artifact-manifest-2026-12-13.json).
